@@ -1,0 +1,278 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 760px;
+    min-height: 500px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #202438;
+}
+
+.container {
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    margin: 6px 0 0;
+    color: #73798c;
+    font-size: 13px;
+}
+
+.logo {
+    background: #635bdb;
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.stat-card h2 {
+    margin: 0;
+    color: #635bdb;
+    font-size: 25px;
+}
+
+.stat-card p {
+    margin: 6px 0 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    padding: 11px 15px;
+    border-radius: 8px;
+    background: #635bdb;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+.job-form {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.job-form h2 {
+    margin-top: 0;
+}
+
+.job-form input,
+.job-form select,
+.search-area input {
+    width: 100%;
+    padding: 11px;
+    margin: 6px 0;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.secondary {
+    background: #777;
+}
+
+.hidden {
+    display: none;
+}
+
+.search-area {
+    margin-bottom: 18px;
+}
+
+.board h2 {
+    margin-bottom: 15px;
+}
+
+.board-columns {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(160px, 1fr));
+    gap: 12px;
+    overflow-x: auto;
+}
+
+.board-column {
+    background: #e9ebf4;
+    padding: 12px;
+    border-radius: 12px;
+    min-height: 220px;
+}
+
+.board-column h3 {
+    font-size: 14px;
+    margin: 0 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.board-column h3 span {
+    background: white;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.job-column {
+    min-height: 170px;
+}
+
+.job-card {
+    background: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px #00000008;
+    cursor: grab;
+}
+
+.job-card h3 {
+    font-size: 14px;
+    margin: 0 0 7px;
+}
+
+.job-card p {
+    font-size: 12px;
+    color: #73798c;
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.job-card select {
+    width: 100%;
+    padding: 7px;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.job-card a {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #635bdb;
+}
+
+.delete-btn {
+    background: #e74c3c;
+    margin-top: 8px;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.drag-over {
+    outline: 2px dashed #635bdb;
+    background: #dedcfb;
+}
+
+.empty-message {
+    color: #9296a5;
+    font-size: 12px;
+    text-align: center;
+    padding: 15px 4px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+footer span {
+    color: #888;
+    font-size: 12px;
+}
+
+/* Drag-and-drop visual feedback */
+
+.job-card:active {
+    cursor: grabbing;
+    opacity: 0.7;
+}
+
+.board-column {
+    transition: background 0.2s ease;
+}
+
+.board-column.drag-over {
+    background: #dcd9ff;
+    outline: 2px dashed #635bdb;
+}
+
+.job-column {
+    transition: min-height 0.2s ease;
+}
+
+/* Better card spacing */
+
+.job-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px #00000012;
+}
+
+/* Responsive board scrolling */
+
+.board-columns {
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.board-column {
+    min-width: 160px;
+}

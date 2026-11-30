@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Clipper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Job Clipper ✂️</h1>
+            <p>Your personal opportunity tracker</p>
+        </div>
+        <span class="logo">JC</span>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h2 id="totalCount">0</h2>
+            <p>Total Jobs</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="appliedCount">0</h2>
+            <p>Applied</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="interviewCount">0</h2>
+            <p>Interviews</p>
+        </div>
+    </section>
+
+    <section class="actions">
+        <button id="saveCurrentBtn">+ Save Current Job</button>
+        <button id="addManualBtn">+ Add Manually</button>
+    </section>
+
+    <section id="jobForm" class="job-form hidden">
+        <h2>Add Opportunity</h2>
+
+        <input type="text" id="jobTitle" placeholder="Job Title">
+        <input type="text" id="company" placeholder="Company Name">
+        <input type="url" id="jobLink" placeholder="Job URL">
+        <input type="date" id="deadline">
+
+        <select id="status">
+            <option value="Saved">Saved</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Result">Result</option>
+        </select>
+
+        <div class="form-actions">
+            <button id="saveJobBtn">Save Job</button>
+            <button id="cancelBtn" class="secondary">Cancel</button>
+        </div>
+    </section>
+
+    <section class="search-area">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search jobs or companies..."
+        >
+    </section>
+
+    <section class="board">
+        <h2>My Application Board</h2>
+
+        <div class="board-columns">
+
+            <div class="board-column" data-status="Saved">
+                <h3>📌 Saved <span id="savedCount">0</span></h3>
+                <div class="job-column" id="savedJobs"></div>
+            </div>
+
+            <div class="board-column" data-status="Applied">
+                <h3>📨 Applied <span id="appliedBoardCount">0</span></h3>
+                <div class="job-column" id="appliedJobs"></div>
+            </div>
+
+            <div class="board-column" data-status="Interview">
+                <h3>🎤 Interview <span id="interviewBoardCount">0</span></h3>
+                <div class="job-column" id="interviewJobs"></div>
+            </div>
+
+            <div class="board-column" data-status="Result">
+                <h3>🏆 Result <span id="resultCount">0</span></h3>
+                <div class="job-column" id="resultJobs"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <button id="exportBtn">Export CSV</button>
+        <span>Job Clipper v1.0</span>
+    </footer>
+
+</div>
+
+<script src="popup.js"></script>
+
+</body>
+</html>
