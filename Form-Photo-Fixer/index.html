@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Photo Fixer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div>
+        <h1>Form Photo Fixer</h1>
+        <p>Resize, crop and compress photos for online application forms.</p>
+    </div>
+    <span class="privacy-badge">Private browser processing</span>
+</header>
+
+<main class="container">
+
+    <section class="panel upload-panel">
+        <h2>1. Upload Image</h2>
+
+        <div class="tabs">
+            <button type="button" class="tab active" data-type="photo">
+                Photo
+            </button>
+            <button type="button" class="tab" data-type="signature">
+                Signature
+            </button>
+        </div>
+
+        <label class="upload-box" for="imageInput">
+            <span class="upload-icon">＋</span>
+            <strong>Choose an image</strong>
+            <span>JPG, PNG or WebP</span>
+            <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+        </label>
+
+        <div id="sourceInfo" class="source-info">
+            No image selected yet.
+        </div>
+
+        <div class="source-preview">
+            <img id="sourcePreview" alt="Original image preview" hidden>
+            <p id="emptyPreview">Your original image will appear here.</p>
+        </div>
+
+        <div class="privacy-note">
+            Your image stays in your browser. It is not sent to a server.
+        </div>
+    </section>
+
+    <section class="panel settings-panel">
+        <h2>2. Image Settings</h2>
+
+        <div class="form-group">
+            <label for="preset">Quick Presets</label>
+            <select id="preset">
+                <option value="">Choose a preset</option>
+                <option value="passport">Passport Photo</option>
+                <option value="signature">Signature</option>
+                <option value="square">Square Photo</option>
+                <option value="custom">Custom Size</option>
+            </select>
+        </div>
+
+        <div class="two-columns">
+            <div class="form-group">
+                <label for="outputWidth">Width (pixels)</label>
+                <input type="number" id="outputWidth" min="1" max="6000" value="300">
+            </div>
+
+            <div class="form-group">
+                <label for="outputHeight">Height (pixels)</label>
+                <input type="number" id="outputHeight" min="1" max="6000" value="400">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="keepRatio" checked>
+                Keep original aspect ratio
+            </label>
+        </div>
+
+        <h3>Crop Settings</h3>
+        <p class="help-text">
+            Adjust the crop area using percentages. The crop is taken from the original image.
+        </p>
+
+        <div class="two-columns">
+            <div class="form-group">
+                <label for="cropX">Left (%)</label>
+                <input type="number" id="cropX" min="0" max="99" value="0">
+            </div>
+
+            <div class="form-group">
+                <label for="cropY">Top (%)</label>
+                <input type="number" id="cropY" min="0" max="99" value="0">
+            </div>
+
+            <div class="form-group">
+                <label for="cropWidth">Crop width (%)</label>
+                <input type="number" id="cropWidth" min="1" max="100" value="100">
+            </div>
+
+            <div class="form-group">
+                <label for="cropHeight">Crop height (%)</label>
+                <input type="number" id="cropHeight" min="1" max="100" value="100">
+            </div>
+        </div>
+
+        <button type="button" class="secondary-btn" id="resetCropBtn">
+            Reset Crop
+        </button>
+
+        <h3>Compression Settings</h3>
+
+        <div class="form-group">
+            <label for="format">Output Format</label>
+            <select id="format">
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WebP</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="targetKB">Target file size (KB)</label>
+            <input type="number" id="targetKB" min="1" max="10000" value="100">
+            <small class="help-text">
+                The app will try to reach this size. Exact sizes cannot always be guaranteed.
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label for="quality">
+                Image Quality: <span id="qualityValue">85%</span>
+            </label>
+            <input type="range" id="quality" min="10" max="100" value="85">
+        </div>
+
+        <div class="button-group">
+            <button type="button" class="primary-btn" id="processBtn">
+                Process Image
+            </button>
+            <button type="button" class="secondary-btn" id="savePresetBtn">
+                Save Preset
+            </button>
+        </div>
+
+        <div class="form-group">
+            <label for="savedPresets">My Saved Presets</label>
+            <select id="savedPresets">
+                <option value="">No saved presets</option>
+            </select>
+            <button type="button" class="secondary-btn full-btn" id="deletePresetBtn">
+                Delete Selected Preset
+            </button>
+        </div>
+    </section>
+
+    <section class="panel result-panel">
+        <h2>3. Processed Image</h2>
+
+        <div class="result-preview">
+            <img id="resultPreview" alt="Processed image preview" hidden>
+            <p id="resultPlaceholder">Your processed image will appear here.</p>
+        </div>
+
+        <div id="resultInfo" class="result-info">
+            No processed image yet.
+        </div>
+
+        <button type="button" class="primary-btn full-btn" id="downloadBtn" disabled>
+            Download Image
+        </button>
+
+        <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Form Photo Fixer | Built with HTML, CSS and JavaScript</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #17142e, #30245c, #503477);
+    color: white;
+    min-height: 100vh;
+}
+
+.header {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #d8cafa;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.monster-card,
+.stats-card,
+.history-card {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.monster {
+    font-size: 100px;
+    margin: 15px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.monster-card h2 {
+    margin-bottom: 10px;
+}
+
+#monsterMessage {
+    color: #e2d6ff;
+    margin-bottom: 20px;
+}
+
+.counter-box {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.counter-box span {
+    color: #d8cafa;
+}
+
+.counter-box h2 {
+    font-size: 45px;
+    margin-top: 8px;
+    color: #ffd166;
+}
+
+button {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+.feed-button {
+    background: #ffd166;
+    color: #30245c;
+    margin-bottom: 12px;
+}
+
+.reset-button {
+    background: #ffffff;
+    color: #30245c;
+}
+
+.stats-card h2,
+.history-card h2 {
+    margin-bottom: 18px;
+}
+
+.stats-card p {
+    margin: 12px 0;
+    color: #e2d6ff;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    margin-top: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.history-empty {
+    color: #d8cafa;
+    padding: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #d8cafa;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 26px;
+    }
+
+    .monster {
+        font-size: 80px;
+    }
+
+    .monster-card,
+    .stats-card,
+    .history-card {
+        padding: 20px;
+    }
+}

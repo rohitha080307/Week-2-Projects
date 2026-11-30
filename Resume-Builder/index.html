@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Resume Builder</h1>
+    <p>Create your professional resume for free.</p>
+
+    <div class="top-buttons">
+        <button id="saveBtn">Save Data</button>
+        <button id="loadBtn">Load Data</button>
+        <button id="exportBtn">Export PDF</button>
+    </div>
+
+    <input
+        type="file"
+        id="fileInput"
+        accept=".json,application/json"
+        hidden
+    >
+</header>
+
+<main class="container">
+
+    <section class="editor">
+        <h2>Enter Your Details</h2>
+
+        <form id="resumeForm">
+
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="Your full name">
+
+            <label>Professional Title</label>
+            <input type="text" id="jobTitle" placeholder="e.g. Software Developer">
+
+            <label>Email</label>
+            <input type="email" id="email" placeholder="your@email.com">
+
+            <label>Phone</label>
+            <input type="tel" id="phone" placeholder="Your phone number">
+
+            <label>Location</label>
+            <input type="text" id="location" placeholder="City, Country">
+
+            <label>LinkedIn URL</label>
+            <input type="url" id="linkedin" placeholder="LinkedIn profile URL">
+
+            <label>GitHub URL</label>
+            <input type="url" id="github" placeholder="GitHub profile URL">
+
+            <label>Professional Summary</label>
+            <textarea id="summary" rows="4" placeholder="Write a short professional summary"></textarea>
+
+            <label>Work Experience</label>
+            <textarea id="experience" rows="5" placeholder="Company, role, responsibilities and achievements"></textarea>
+
+            <label>Education</label>
+            <textarea id="education" rows="4" placeholder="Degree, institution and year"></textarea>
+
+            <label>Projects</label>
+            <textarea id="projects" rows="4" placeholder="Project names and descriptions"></textarea>
+
+            <label>Skills</label>
+            <textarea id="skills" rows="3" placeholder="Python, HTML, CSS, JavaScript..."></textarea>
+
+            <label>Certifications</label>
+            <textarea id="certifications" rows="3" placeholder="Your certifications"></textarea>
+
+            <label>Languages</label>
+            <textarea id="languages" rows="2" placeholder="English, Hindi..."></textarea>
+
+            <label>Choose Template</label>
+            <select id="template">
+                <option value="classic">Classic</option>
+                <option value="modern">Modern</option>
+                <option value="minimal">Minimal</option>
+            </select>
+
+        </form>
+    </section>
+
+    <section class="preview-section">
+        <h2>Live Resume Preview</h2>
+        <p class="hint">Your resume updates automatically as you type.</p>
+
+        <div id="resumePreview" class="resume classic">
+
+            <div class="resume-header">
+                <h1 id="previewName">Your Name</h1>
+                <h3 id="previewTitle">Your Professional Title</h3>
+                <p id="previewContact">Add your contact details</p>
+            </div>
+
+            <div id="resumeSections">
+
+                <section class="resume-section" data-section="summary">
+                    <h2>Professional Summary</h2>
+                    <p id="previewSummary">Your professional summary will appear here.</p>
+                </section>
+
+                <section class="resume-section" data-section="experience">
+                    <h2>Work Experience</h2>
+                    <p id="previewExperience">Your work experience will appear here.</p>
+                </section>
+
+                <section class="resume-section" data-section="education">
+                    <h2>Education</h2>
+                    <p id="previewEducation">Your education will appear here.</p>
+                </section>
+
+                <section class="resume-section" data-section="projects">
+                    <h2>Projects</h2>
+                    <p id="previewProjects">Your projects will appear here.</p>
+                </section>
+
+                <section class="resume-section" data-section="skills">
+                    <h2>Skills</h2>
+                    <p id="previewSkills">Your skills will appear here.</p>
+                </section>
+
+                <section class="resume-section" data-section="certifications">
+                    <h2>Certifications</h2>
+                    <p id="previewCertifications">Your certifications will appear here.</p>
+                </section>
+
+                <section class="resume-section" data-section="languages">
+                    <h2>Languages</h2>
+                    <p id="previewLanguages">Your languages will appear here.</p>
+                </section>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Resume Builder | Built with HTML, CSS and JavaScript
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

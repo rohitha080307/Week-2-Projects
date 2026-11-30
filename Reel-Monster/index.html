@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17142e">
+    <title>Reel Monster - Level 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>👾 Reel Monster</h1>
+        <p>Your little monster is ready!</p>
+    </header>
+
+    <main class="container">
+
+        <section class="monster-card">
+            <div class="monster" id="monster">👾</div>
+
+            <h2 id="monsterName">Momo the Monster</h2>
+            <p id="monsterMessage">Feed me some clicks!</p>
+
+            <div class="counter-box">
+                <span>Monster Count</span>
+                <h2 id="count">0</h2>
+            </div>
+
+            <button id="feedButton" class="feed-button">
+                Feed the Monster 🍬
+            </button>
+
+            <button id="resetButton" class="reset-button">
+                Reset Today
+            </button>
+        </section>
+
+        <section class="stats-card">
+            <h2>📊 Today's Activity</h2>
+            <p>Total clicks today: <strong id="todayCount">0</strong></p>
+            <p>Monster level: <strong id="level">1</strong></p>
+        </section>
+
+        <section class="history-card">
+            <h2>📅 Last 7 Days</h2>
+            <div id="historyList">
+                <p>No activity yet. Start feeding your monster!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Reel Monster – Level 1 | Made with ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

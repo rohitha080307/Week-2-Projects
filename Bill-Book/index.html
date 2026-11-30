@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17324d">
+
+    <title>Bill Book - Smart Billing App</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="app-header">
+        <div>
+            <h1>Bill Book</h1>
+            <p>Smart Billing for Your Shop</p>
+        </div>
+        <span id="connectionStatus">Online</span>
+    </header>
+
+    <main class="container">
+
+        <section class="dashboard">
+            <h2>Dashboard</h2>
+
+            <div class="dashboard-cards">
+                <div class="stat-card">
+                    <p>Today's Sales</p>
+                    <h2 id="todaySales">₹0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Bills</p>
+                    <h2 id="totalBills">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Products</p>
+                    <h2 id="totalProducts">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <nav class="navigation">
+            <button class="nav-btn active" data-section="billingSection">New Bill</button>
+            <button class="nav-btn" data-section="productsSection">Products</button>
+            <button class="nav-btn" data-section="historySection">Bill History</button>
+            <button class="nav-btn" data-section="shopSection">Shop Profile</button>
+        </nav>
+
+        <!-- NEW BILL -->
+        <section id="billingSection" class="app-section active">
+            <h2>Create New Bill</h2>
+
+            <div class="form-group">
+                <label for="customerName">Customer Name</label>
+                <input type="text" id="customerName" placeholder="Customer name">
+            </div>
+
+            <div class="form-group">
+                <label for="productSelect">Select Product</label>
+                <select id="productSelect">
+                    <option value="">Choose a product</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" min="1" value="1">
+            </div>
+
+            <button id="addItemBtn" class="primary-btn">Add Item</button>
+
+            <h3>Bill Items</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billItems">
+                        <tr>
+                            <td colspan="5">No items added yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bill-calculation">
+                <div>
+                    <label for="discount">Discount (%)</label>
+                    <input type="number" id="discount" min="0" max="100" value="0">
+                </div>
+
+                <div>
+                    <label for="tax">Tax (%)</label>
+                    <input type="number" id="tax" min="0" max="100" value="0">
+                </div>
+
+                <h3>Subtotal: <span id="subtotal">₹0.00</span></h3>
+                <h3>Discount: <span id="discountAmount">₹0.00</span></h3>
+                <h3>Tax: <span id="taxAmount">₹0.00</span></h3>
+                <h2>Grand Total: <span id="grandTotal">₹0.00</span></h2>
+            </div>
+
+            <button id="saveBillBtn" class="primary-btn">Save Bill</button>
+            <button id="clearBillBtn" class="secondary-btn">Clear Bill</button>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="productsSection" class="app-section">
+            <h2>Manage Products</h2>
+
+            <div class="form-group">
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName" placeholder="Product name">
+            </div>
+
+            <div class="form-group">
+                <label for="productPrice">Price (₹)</label>
+                <input type="number" id="productPrice" min="0.01" step="0.01">
+            </div>
+
+            <button id="addProductBtn" class="primary-btn">Add Product</button>
+
+            <div id="productList"></div>
+        </section>
+
+        <!-- HISTORY -->
+        <section id="historySection" class="app-section">
+            <h2>Bill History</h2>
+            <div id="historyList"></div>
+        </section>
+
+        <!-- SHOP PROFILE -->
+        <section id="shopSection" class="app-section">
+            <h2>Shop Profile</h2>
+
+            <div class="form-group">
+                <label for="shopName">Shop Name</label>
+                <input type="text" id="shopName" placeholder="Shop name">
+            </div>
+
+            <div class="form-group">
+                <label for="shopPhone">Phone Number</label>
+                <input type="tel" id="shopPhone" placeholder="Phone number">
+            </div>
+
+            <div class="form-group">
+                <label for="shopAddress">Shop Address</label>
+                <textarea id="shopAddress" placeholder="Shop address"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="upiId">UPI ID</label>
+                <input type="text" id="upiId" placeholder="example@upi">
+            </div>
+
+            <button id="saveShopBtn" class="primary-btn">Save Shop Profile</button>
+        </section>
+
+        <!-- BILL PREVIEW -->
+        <section id="billPreviewSection" class="app-section">
+            <h2>Bill Preview</h2>
+
+            <div id="billPreview"></div>
+
+            <h3>Scan to Pay</h3>
+            <div id="qrCode"></div>
+            <p id="qrMessage"></p>
+
+            <button id="shareBillBtn" class="primary-btn">Share Bill Image</button>
+            <button id="whatsappBtn" class="secondary-btn">Share on WhatsApp</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Bill Book | Smart Shop Management</p>
+    </footer>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

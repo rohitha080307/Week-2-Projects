@@ -1,0 +1,250 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    color: #222;
+    line-height: 1.5;
+}
+
+header {
+    background: #243b55;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+.top-buttons {
+    margin-top: 18px;
+}
+
+button {
+    border: none;
+    padding: 11px 18px;
+    margin: 5px;
+    border-radius: 5px;
+    background: #1683d8;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #0865ad;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1500px;
+    margin: auto;
+    align-items: start;
+}
+
+.editor,
+.preview-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.editor h2,
+.preview-section h2 {
+    margin-bottom: 18px;
+    color: #243b55;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #1683d8;
+    border-color: transparent;
+}
+
+.hint {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.resume {
+    background: white;
+    padding: 35px;
+    min-height: 800px;
+    border: 1px solid #ddd;
+    color: #333;
+    overflow-wrap: anywhere;
+}
+
+.resume-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #243b55;
+    margin-bottom: 20px;
+}
+
+.resume-header h1 {
+    font-size: 30px;
+    color: #243b55;
+}
+
+.resume-header h3 {
+    margin: 5px 0;
+    color: #555;
+}
+
+.resume-header p {
+    font-size: 13px;
+    color: #666;
+}
+
+.resume-section {
+    margin-bottom: 22px;
+}
+
+.resume-section h2 {
+    font-size: 17px;
+    color: #243b55;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    margin-bottom: 9px;
+}
+
+.resume-section p {
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Classic template */
+.resume.classic {
+    font-family: Georgia, serif;
+}
+
+.resume.classic .resume-header {
+    text-align: center;
+}
+
+/* Modern template */
+.resume.modern {
+    font-family: Arial, sans-serif;
+}
+
+.resume.modern .resume-header {
+    text-align: left;
+    border-left: 6px solid #1683d8;
+    padding-left: 15px;
+}
+
+.resume.modern .resume-section h2 {
+    color: #1683d8;
+}
+
+/* Minimal template */
+.resume.minimal {
+    font-family: Arial, sans-serif;
+}
+
+.resume.minimal .resume-header {
+    border-bottom: 1px solid #999;
+}
+
+.resume.minimal .resume-section h2 {
+    border-bottom: none;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* Mobile layout */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    header,
+    footer,
+    .editor,
+    .preview-section > h2,
+    .hint {
+        display: none !important;
+    }
+
+    .container {
+        display: block;
+        padding: 0;
+        margin: 0;
+        max-width: none;
+    }
+
+    .preview-section {
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .resume {
+        border: none;
+        padding: 0;
+        min-height: auto;
+        width: 100%;
+    }
+
+    .resume-section {
+        break-inside: avoid;
+    }
+}

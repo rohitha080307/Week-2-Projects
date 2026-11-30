@@ -1,0 +1,433 @@
+
+/* ===== General Styling ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #17324d;
+    --secondary: #eaf0f6;
+    --accent: #16865c;
+    --background: #f3f6fa;
+    --white: #ffffff;
+    --text: #263445;
+    --muted: #718096;
+    --border: #dce4ed;
+    --danger: #d94848;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* ===== Header ===== */
+
+.app-header {
+    background: var(--primary);
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-header h1 {
+    font-size: 27px;
+}
+
+.app-header p {
+    color: #d5e2ef;
+    font-size: 14px;
+}
+
+#connectionStatus {
+    background: #d7f5e6;
+    color: #176b47;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ===== Main Container ===== */
+
+.container {
+    width: 94%;
+    max-width: 1150px;
+    margin: 25px auto;
+}
+
+/* ===== Dashboard ===== */
+
+.dashboard {
+    margin-bottom: 25px;
+}
+
+.dashboard h2 {
+    margin-bottom: 15px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--accent);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    margin-top: 7px;
+    color: var(--primary);
+    font-size: 25px;
+}
+
+/* ===== Navigation ===== */
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.nav-btn {
+    border: none;
+    background: #e1e9f1;
+    color: var(--primary);
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.nav-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* ===== Sections ===== */
+
+.app-section {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    margin-bottom: 22px;
+}
+
+.app-section.active {
+    display: block;
+}
+
+.app-section h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.app-section h3 {
+    margin: 18px 0 10px;
+}
+
+/* ===== Forms ===== */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label,
+.bill-calculation label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #3487ca;
+    box-shadow: 0 0 0 2px rgba(52,135,202,0.12);
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+/* ===== Buttons ===== */
+
+button {
+    font-family: inherit;
+    transition: 0.2s ease;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px 5px 5px 0;
+}
+
+.primary-btn {
+    background: #1684d5;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #086bb5;
+}
+
+.secondary-btn {
+    background: #e8eef5;
+    color: var(--primary);
+}
+
+.secondary-btn:hover {
+    background: #d6e1ed;
+}
+
+.danger-btn {
+    background: #ffe6e6;
+    color: var(--danger);
+}
+
+/* ===== Bill Table ===== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    min-width: 500px;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #edf2f7;
+    color: var(--primary);
+}
+
+td button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    background: #ffe6e6;
+    color: var(--danger);
+    cursor: pointer;
+}
+
+/* ===== Bill Calculation ===== */
+
+.bill-calculation {
+    background: #f5f8fb;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.bill-calculation > div {
+    margin-bottom: 12px;
+}
+
+.bill-calculation h3,
+.bill-calculation h2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.bill-calculation h2 {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    color: var(--accent);
+}
+
+/* ===== Product List and History ===== */
+
+.product-card,
+.history-card {
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 12px;
+    background: white;
+}
+
+.product-card,
+.history-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.product-card p,
+.history-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empty-message {
+    color: var(--muted);
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* ===== Bill Preview ===== */
+
+#billPreview {
+    background: white;
+    border: 1px dashed var(--border);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+#qrCode {
+    margin: 20px 0;
+    text-align: center;
+}
+
+#qrCode img {
+    max-width: 220px;
+    height: auto;
+}
+
+/* ===== Footer ===== */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ===== Mobile Responsive Design ===== */
+
+@media (max-width: 650px) {
+
+    .app-header {
+        padding: 18px;
+        align-items: flex-start;
+    }
+
+    .app-header h1 {
+        font-size: 23px;
+    }
+
+    .app-header p {
+        font-size: 12px;
+    }
+
+    #connectionStatus {
+        font-size: 10px;
+        padding: 6px 9px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-btn {
+        padding: 12px 7px;
+        font-size: 13px;
+    }
+
+    .app-section {
+        padding: 17px;
+    }
+
+    .app-section h2 {
+        font-size: 20px;
+    }
+
+    .bill-calculation {
+        padding: 13px;
+    }
+
+    .bill-calculation h2 {
+        font-size: 19px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .product-card,
+    .history-card {
+        align-items: flex-start;
+    }
+}
