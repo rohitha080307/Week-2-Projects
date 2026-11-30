@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Spy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Style Spy 🎨</h1>
+            <p>Discover any website's design system</p>
+        </div>
+        <div class="logo">SS</div>
+    </header>
+
+    <section class="website-info">
+        <p id="websiteName">No website analyzed yet</p>
+        <button id="analyzeBtn">Analyze Website</button>
+    </section>
+
+    <div id="message" class="message">
+        Open a website and click Analyze Website.
+    </div>
+
+    <section class="section">
+        <div class="section-heading">
+            <h2>🎨 Colours</h2>
+            <span id="colorCount">0 found</span>
+        </div>
+        <div id="colorList" class="color-list">
+            <p class="empty">No colours found yet.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <h2>🔤 Typography</h2>
+            <span id="fontCount">0 found</span>
+        </div>
+        <div id="fontList" class="font-list">
+            <p class="empty">No fonts found yet.</p>
+        </div>
+    </section>
+
+    <section class="section save-section">
+        <h2>💾 Save Design Kit</h2>
+        <input
+            type="text"
+            id="kitName"
+            placeholder="Enter kit name..."
+        >
+        <button id="saveKitBtn">Save Current Kit</button>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <h2>📁 Saved Kits</h2>
+            <span id="kitCount">0 saved</span>
+        </div>
+        <div id="savedKits">
+            <p class="empty">No saved kits yet.</p>
+        </div>
+    </section>
+
+    <footer>
+        <button id="exportBtn">Export CSS</button>
+        <span>Style Spy v1.0</span>
+    </footer>
+
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

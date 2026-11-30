@@ -1,0 +1,63 @@
+:root {
+  --color-1: rgb(51, 102, 204);
+  --color-2: rgb(32, 33, 34);
+  --color-3: rgb(84, 89, 93);
+  --color-4: rgb(255, 255, 255);
+  --color-5: rgb(200, 204, 209);
+  --color-6: rgb(162, 169, 177);
+  --color-7: rgb(248, 249, 250);
+  --color-8: rgb(128, 128, 128);
+  --font-family-1: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --font-weight-1: 400;
+  --font-size-1: 13px;
+  --font-family-2: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --font-weight-2: 400;
+  --font-size-2: 14px;
+  --font-family-3: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --font-weight-3: 700;
+  --font-size-3: 16px;
+  --font-family-4: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --font-weight-4: 700;
+  --font-size-4: 14px;
+  --font-family-5: "Linux Libertine", "Hoefler Text", Georgia, "Times New Roman", Times, serif;
+  --font-weight-5: 400;
+  --font-size-5: 30px;
+  --font-family-6: "Linux Libertine", "Hoefler Text", Georgia, "Times New Roman", Times, serif;
+  --font-weight-6: 700;
+  --font-size-6: 32px;
+  --font-family-7: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --font-weight-7: 700;
+  --font-size-7: 13px;
+  --font-family-8: "Linux Libertine", Georgia, Times, "Source Serif 4", serif;
+  --font-weight-8: 400;
+  --font-size-8: 15px;
+  --font-family-9: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --font-weight-9: 400;
+  --font-size-9: 16px;
+}
+
+
+/* AUTOMATIC THEME APPLICATION */
+
+body {
+  background-color: rgb(255, 255, 255);
+  color: rgb(32, 33, 34);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: rgb(51, 102, 204);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  font-weight: 700;
+}
+
+button, .button {
+  background-color: rgb(51, 102, 204);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: rgb(51, 102, 204);
+}
